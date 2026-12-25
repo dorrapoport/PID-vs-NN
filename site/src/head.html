@@ -477,6 +477,16 @@ kbd{font-family:var(--f-num);font-size:.78rem;font-weight:600;direction:ltr;unic
 .nnw .phase li{grid-template-columns:1.9rem minmax(0,1fr)}
 .nnfig canvas{width:100%;height:clamp(16rem,48vh,28rem);display:block;direction:ltr}
 @media (max-width:860px){.nnw{grid-template-columns:minmax(0,1fr);gap:1rem}.nnfig canvas{height:15rem}}
+.mdl{border:1px solid var(--sep,rgba(235,235,245,.18));border-radius:14px;padding:.8rem 1rem;font-size:1rem;color:var(--label-2);line-height:1.7}
+.mdl b{color:var(--label)}.mdl .f{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Times New Roman",serif;font-style:italic;color:var(--label);font-size:1.12rem;white-space:nowrap}
+#s2,#s4{position:relative}#s2 .mdl.side{max-width:36rem}.mdl.side{position:absolute;left:2.5rem;top:5.5rem;max-width:26rem;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);z-index:5}
+.st h2.big{font-size:clamp(2.4rem,4.2vw,4rem)}h3.sub{font-size:1.6rem;margin-top:.6rem}.nnfig.in5 canvas{height:min(20vh,11.5rem)}#gvN .say{font-size:1.05rem;min-height:0}#gvN .phase li span{font-size:.92rem}
+.rq{font-size:1.05rem;color:var(--label-2)}.rq b{color:var(--label)}
+#clock,#clockR{display:none!important}
+.keylegend{align-self:end;justify-self:start;font-size:.95rem;color:var(--label-2);line-height:1.9;padding-bottom:3svh}
+.keylegend h3{font-size:.85rem;font-weight:600;color:var(--label-2);margin:0 0 .3rem}
+.keylegend kbd{display:inline-block;min-width:1.6em;text-align:center;padding:0 .35em;margin-inline-end:.5em;border:1px solid var(--sep,rgba(235,235,245,.3));border-radius:.35em;font:inherit;font-size:.85em}
+@media (max-width:860px){.keylegend{display:none}}
 </style>
 <!--BODY-->
 <div id="app" dir="rtl" lang="he">
@@ -503,34 +513,29 @@ kbd{font-family:var(--f-num);font-size:.78rem;font-weight:600;direction:ltr;unic
 
 <main>
 <!-- 0 -->
-<section class="st hero on" id="s0">
-  <div class="wrap"><div class="col">
-    <p class="eyebrow"><span class="live" aria-hidden="true"></span>הרצאה של חמש דקות. כל ההדגמות חיות.</p>
-    <h1 class="split"><span class="w"><span class="wi" style="--i:0">איך</span></span> <span class="w"><span class="wi" style="--i:1">רחפן</span></span> <span class="w"><span class="wi" style="--i:2">נשאר</span></span> <span class="w"><span class="wi" style="--i:3">ישר?</span></span></h1>
-    <p class="lead">שלושה מספרים מחזיקים אותו באוויר כבר עשרות שנים. רשתות נוירונים מציעות דרך אחרת. נראה איך כל שיטה עובדת, ומה היא עולה.</p>
-    <div class="row"><button class="btn primary big" id="startB" type="button">התחילו</button><span class="hint">הכול עובד מהמקלדת: ↓ לתחנה הבאה, ← → בין הכפתורים, רווח בוחר, ? לרשימת המקשים.</span></div>
-  </div></div>
-</section>
 
 <!-- 1 -->
-<section class="st rig" id="s1">
+<section class="st rig on" id="s0">
   <div class="wrap"><div class="col">
-    <p class="eyebrow"><b>1</b><span>האתגר</span><i>0:30</i></p>
-    <h2>קודם אתם.</h2>
+    <p class="eyebrow">מבוא לתורת הבקרה · קבוצה 020: אביתר בבאי, גיל בר אור, הדר גולדשטיין, ליאל גורוביץ, ניב כהן גלעדי, דור רפופורט</p>
+    <h2 class="big">איך רחפן נשאר ישר?</h2>
+    <p class="lead">כבר עשרות שנים רחפנים נשארים באוויר בזכות בקר PID, שכל ההתנהגות שלו נקבעת על ידי שלושה מקדמים בלבד. רשתות נוירונים מציעות דרך אחרת. נראה איך כל שיטה עובדת ומה היתרונות שלה על פני השיטות האחרות.</p>
+    <p class="rq"><b>שאלת המחקר:</b> איזו משלוש השיטות עומדת בדרישות הבקרה, ובאילו תנאים?</p>
+    <h3 class="sub">קודם אתם.</h3>
     <p class="lead">רוח מכה ברחפן כל שנייה או שתיים. קחו את הידית ונסו להשאיר אותו על הקו המקווקו.</p>
     <div class="stats">
       <div class="stat"><b id="chT">0.0</b><span>שניות באוויר</span></div>
       <div class="stat"><b id="chBest">0.0</b><span>השיא שלכם</span></div>
     </div>
-    <p class="say" id="chSay">כרגע בקר PID מחזיק אותו ישר, גם כשהרוח מכה.</p>
+    <p class="say" id="chSay">הבקר בפעולה: בקר PID מחזיק את הרחפן ישר, גם כשהרוח מכה.</p>
   </div></div>
 </section>
 
 <!-- 2 -->
-<section class="st rig" id="s2">
+<section class="st rig" id="s1">
   <div class="wrap"><div class="col">
-    <p class="eyebrow"><b>2</b><span>הלולאה</span><i>0:20</i></p>
-    <h2>מודדים, מחשבים, מתקנים.</h2>
+    <p class="eyebrow"><b>1</b><span>הלולאה</span></p>
+    <h2>לולאת הבקרה של PID: מודדים, מחשבים, מתקנים.</h2>
     <p class="lead" id="lpLead">הבקר חוזר על שלושת הצעדים האלה 240 פעמים בשנייה. כאן הם בהילוך איטי.</p>
     <ol class="steps" id="steps">
       <li><b>מודדים</b><span>חיישן האינרציה (IMU) קורא את הזווית.</span><output id="lpA">0.0°</output></li>
@@ -538,14 +543,15 @@ kbd{font-family:var(--f-num);font-size:.78rem;font-weight:600;direction:ltr;unic
       <li><b>מתקנים</b><span>המנועים בצד הנמוך מאיצים, בצד הגבוה מאטים.</span><output id="lpC">50% · 50%</output></li>
     </ol>
     <p class="say" id="lpSay"></p>
+    <div class="mdl"><b>המודל שהבקר מייצב</b> (ציר אחד, אחרי לינאריזציה):<br><bdi dir="ltr" class="f">P(s) = 25 / ((s² + 1.2s − 6)(0.02s + 1))</bdi><br>יש קוטב ב-<bdi dir="ltr" class="f">s = +1.92</bdi>: בלי בקר, כל סטייה קטנה גדלה והרחפן נופל.</div>
   </div></div>
 </section>
 
 <!-- 3 -->
-<section class="st rig" id="s3">
+<section class="st rig" id="s2">
   <div class="wrap"><div class="col">
-    <p class="eyebrow"><b>3</b><span>מעבדת PID</span><i>0:50</i></p>
-    <h2>שלושה מספרים.</h2>
+    <p class="eyebrow"><b>2</b><span>מעבדת PID</span></p>
+    <h2>שלושה מקדמים: K<sub>p</sub>, K<sub>i</sub>, K<sub>d</sub>.</h2>
     <p class="say" id="labSay"></p>
     <div class="eqn" id="eqn" role="group" aria-label="פקודת המנועים היא סכום של שלושה איברים. לכל איבר מוצגת התרומה שלו כרגע, באחוזים">
       <span>u =</span>
@@ -557,38 +563,30 @@ kbd{font-family:var(--f-num);font-size:.78rem;font-weight:600;direction:ltr;unic
     </div>
     <div class="chart">
       <div class="legend"><span style="--c:var(--label-2)"><i class="dash"></i>זווית יעד</span><span style="--c:var(--label)"><i></i>זווית בפועל</span></div>
-      <canvas class="plot" id="labChart" role="img" aria-label="זווית הרחפן מול זווית היעד בשש השניות האחרונות. הפער ברגע זה מסומן בכחול, השטח שנצבר בצהוב, והכיוון שאליו הזווית נעה בוורוד"></canvas>
+      <canvas class="plot" id="labChart" role="img" data-x="1" aria-label="זווית הרחפן מול זווית היעד בשש השניות האחרונות. הפער ברגע זה מסומן בכחול, השטח שנצבר בצהוב, והכיוון שאליו הזווית נעה בוורוד"></canvas>
     </div>
+    <div class="mdl side"><b>מה אומר הניתוח:</b> לפי Routh, P לבד יציב רק בתחום <bdi dir="ltr" class="f">0.24 &lt; K<sub>p</sub> &lt; 2.45</bdi>, ובקצה התחום כמעט אין ריסון. עם PID ‏(3, 5, 0.5) שולי הפאזה הם <bdi dir="ltr" class="f">47°</bdi>.</div>
   </div></div>
 </section>
 
 <!-- 4 -->
-<section class="st" id="s4">
-  <div class="wrap full"><div class="col" style="gap:1.3rem">
-    <p class="eyebrow"><b>4</b><span>רשת נוירונים</span><i>0:20</i></p>
-    <h2>מה זו בכלל רשת נוירונים?</h2>
-    <div class="nnw">
-      <div class="col" style="gap:1rem">
-        <p class="lead">PID הוא נוסחה שמהנדס כתב ביד. רשת נוירונים היא נוסחה שהמחשב מוצא לבד, מתוך דוגמאות.</p>
-        <ol class="phase" id="nnSteps">
-          <li class="on"><b>נוירון</b><span>כופל כל כניסה במשקל, מחבר, ומחליט כמה חזק להגיב</span></li>
-          <li><b>רשת</b><span>הרבה נוירונים בשכבות, כל אחד מעביר לבא אחריו</span></li>
-          <li><b>אימון</b><span>מזיזים את המשקלים עד שהתשובות נכונות</span></li>
-        </ol>
-        <p class="say" id="nnSay"></p>
-      </div>
-      <figure class="nnfig"><canvas id="nnFig" role="img" aria-label="תרשים חי: נוירון אחד שמקבל זווית וקצב סיבוב, כופל כל אחד במשקל, מחבר ומוציא פקודה. אחר כך רשת של כמה שכבות, ואחר כך אימון שבו המשקלים זזים והטעות קטנה"></canvas></figure>
-    </div>
-  </div></div>
-</section>
 
 <!-- 5 -->
-<section class="st rig" id="s5">
+<section class="st rig" id="s3">
   <div class="wrap"><div class="col">
-    <p class="eyebrow"><b>5</b><span>רשת מכווננת PID</span><i>0:50</i></p>
-    <h2>רשת שמכווננת PID.</h2>
-    <p class="lead" id="gvLead">PID שכוונן לסוללה מלאה מתקשה כשהתנאים משתנים. רשת קטנה לומדת איזה מקדמים מתאימים לכל מצב.</p>
-    <div class="view" id="gv0">
+    <p class="eyebrow"><b>3</b><span>רשתות נוירונים</span></p>
+    <h2 id="gvH">מה זו בכלל רשת נוירונים?</h2>
+    <p class="lead" id="gvLead">PID פועל לפי נוסחה מתמטית קבועה שמהנדס כתב. רשת נוירונים מבוססת על למידת מכונה, ומתאימה את עצמה לנתונים.</p>
+    <div class="view" id="gvN">
+      <ol class="phase" id="nnSteps">
+          <li class="on"><b>נוירון</b><span>מקבל שני נתונים, זווית וקצב סיבוב, כופל כל אחד במשקל המתאים, סוכם ומוציא פקודה</span></li>
+          <li><b>רשת</b><span>נוירונים רבים מסודרים בשכבות, וכל אחד מעביר את המידע לבא אחריו</span></li>
+          <li><b>אימון</b><span>שינוי ותיקון המשקלים על סמך ניסוי וטעייה</span></li>
+        </ol>
+      <figure class="nnfig in5"><canvas id="nnFig" role="img" aria-label="תרשים חי: נוירון אחד שמקבל זווית וקצב סיבוב, כופל כל אחד במשקל, מחבר ומוציא פקודה. אחר כך רשת של כמה שכבות, ואחר כך אימון שבו המשקלים זזים והטעות קטנה"></canvas></figure>
+      <p class="say" id="nnSay"></p>
+    </div>
+    <div class="view" id="gv0" hidden>
       <ol class="phase" id="gsSteps">
         <li><b>אוספים דוגמאות</b><span>בסימולטור מחפשים לכל מצב את המקדמים הטובים ביותר</span><output id="gsO0">0 / 36</output></li>
         <li><b>מאמנים</b><span>הרשת מנחשת, בודקת בכמה אחוזים טעתה, ומזיזה כל משקל נגד הטעות</span><output id="gsO1">–</output></li>
@@ -616,9 +614,9 @@ kbd{font-family:var(--f-num);font-size:.78rem;font-weight:600;direction:ltr;unic
 </section>
 
 <!-- 6 -->
-<section class="st field" id="s6">
+<section class="st field" id="s4">
   <div class="wrap"><div class="col">
-    <p class="eyebrow"><b>6</b><span>רשת לומדת</span><i>0:45</i></p>
+    <p class="eyebrow"><b>4</b><span>רשת לומדת</span></p>
     <h2>אפשר גם בלי נוסחה בכלל.</h2>
     <p class="lead">כאן אין תשובה נכונה להעתיק, רק ציון. 240 רחפנים, ובכל אחד גרסה קצת אחרת של אותה רשת.</p>
     <ol class="loop3" id="swSteps" aria-label="סיבוב אימון אחד"><li><b>1</b>נסו<span>כל רחפן טס 2.4 שניות</span></li><li><b>2</b>דרגו<span>מי נשאר באוויר וקרוב ליעד</span></li><li><b>3</b>הזיזו<span>המשקלים זזים לכיוון הטובים</span></li></ol>
@@ -629,61 +627,41 @@ kbd{font-family:var(--f-num);font-size:.78rem;font-weight:600;direction:ltr;unic
     </div>
     <div class="duo">
       <figure><canvas id="swBars" role="img" aria-label="אחוז הרחפנים שנשארו באוויר בכל דור אימון"></canvas><figcaption class="cap">כמה נשארו באוויר, דור אחרי דור</figcaption></figure>
-      <figure><canvas id="swNet" role="img" aria-label="הרשת: שתי כניסות, שישה נוירונים נסתרים ויציאה אחת. עובי כל קו הוא גודל המשקל"></canvas><figcaption class="cap" id="swNetCap">הרשת עכשיו: זווית וקצב נכנסים, פקודה יוצאת. 25 משקלים, ואף אחד מהם לא אומר מה הוא עושה.</figcaption></figure>
+      <div class="mdl side"><b>מה הרשת למדה?</b> קירוב ליניארי סביב ריחוף:<br><bdi dir="ltr" class="f">u ≈ 2.4 + 5.5·e − 0.59·ω</bdi><br>זה בקר PD, בלי איבר I. לכן ברוח צד קבועה נשארת אצלה סטייה, וה-PID מאפס אותה.</div>
     </div>
     <p class="say" id="swSay"></p>
   </div></div>
 </section>
 
 <!-- 7 -->
-<section class="st" id="s7">
-  <div class="wrap full"><div class="col" style="gap:1.3rem">
-    <p class="eyebrow"><b>7</b><span>המחיר על הרחפן</span><i>0:40</i></p>
-    <h2>כל רשת צריכה שבב, חשמל ומשקל.</h2>
-    <div class="hw">
-      <figure class="chips"><canvas id="hwChips" role="img" aria-label="השבבים בקנה מידה אמיתי: בקר הטיסה STM32F405, המודול Jetson TX2 והמודול Jetson Orin NX"></canvas><figcaption class="cap">בקנה מידה אמיתי, במילימטרים.</figcaption></figure>
-      <div class="hwr">
-        <p class="say" id="hwSay"></p>
-        <div class="stats">
-          <div class="stat"><b id="hwT">9.0</b><span>דקות טיסה</span></div>
-          <div class="stat"><b id="hwM">118</b><span>וואט למנועים, בריחוף</span></div>
-          <div class="stat"><b id="hwC">0.3</b><span>וואט למחשב</span></div>
-          <div class="stat"><b id="hwH">20%</b><span>מהדחף, רק כדי לרחף</span></div>
-        </div>
-        <div class="tbars" id="hwBars" aria-label="זמן טיסה לכל אפשרות"></div>
-        <p class="cap" id="hwNote">הערכה ממודל, לא מדידה: רחפן של 720 גרם כמו Swift בלי המחשב, סוללת 4S של 1500 mAh, מדחפי 5 אינץ׳, ודחף מרבי של 35 N כמו במאמר. למחשב ולקירור הנחנו 150 גרם.</p>
-      </div>
-    </div>
-  </div></div>
-</section>
 
 <!-- 8 -->
-<section class="st" id="s8">
+<section class="st" id="s5">
   <div class="wrap full"><div class="col" style="gap:1.4rem">
-    <p class="eyebrow"><b>8</b><span>השוואה</span><i>0:30</i></p>
-    <h2>כל שיטה קונה משהו ומשלמת במשהו.</h2>
+    <p class="eyebrow"><b>5</b><span>השוואה</span></p>
+    <h2>לכל שיטה תועלת ועלות.</h2>
     <div class="view" id="tv0">
       <div class="scroll-x">
         <table>
           <thead><tr><th scope="col"></th><th scope="col">PID</th><th scope="col">PID + נוירון</th><th scope="col">רשת לומדת</th></tr></thead>
           <tbody>
             <tr><th scope="row">כדי להתחיל</th><td><span class="m m3" role="img" aria-label="טוב"><i></i><i></i><i></i></span>ניסוי קצר</td><td><span class="m m2" role="img" aria-label="בינוני"><i></i><i></i><i></i></span>כוונון התחלתי</td><td><span class="m m1" role="img" aria-label="חלש"><i></i><i></i><i></i></span><b id="cmpCr">1,295</b> התרסקויות</td></tr>
-            <tr><th scope="row">כשמשהו משתנה</th><td><span class="m m1" role="img" aria-label="חלש"><i></i><i></i><i></i></span>לא מסתגל</td><td><span class="m m3" role="img" aria-label="טוב"><i></i><i></i><i></i></span>מסתגל בטיסה</td><td><span class="m m2" role="img" aria-label="בינוני"><i></i><i></i><i></i></span>רק אם ראה באימון</td></tr>
-            <tr><th scope="row">על הרחפן</th><td><span class="m m3" role="img" aria-label="טוב"><i></i><i></i><i></i></span>0.3 W</td><td><span class="m m3" role="img" aria-label="טוב"><i></i><i></i><i></i></span>0.3 W</td><td><span class="m m2" role="img" aria-label="בינוני"><i></i><i></i><i></i></span>עד 25 W</td></tr>
+            <tr><th scope="row">כשמשהו משתנה</th><td><span class="m m1" role="img" aria-label="חלש"><i></i><i></i><i></i></span>לא מסתגל</td><td><span class="m m3" role="img" aria-label="טוב"><i></i><i></i><i></i></span>מסתגל, אבל צריך גבולות</td><td><span class="m m2" role="img" aria-label="בינוני"><i></i><i></i><i></i></span>רק אם ראה באימון</td></tr>
+            <tr><th scope="row">הספק על מחשב הרחפן</th><td><span class="m m3" role="img" aria-label="טוב"><i></i><i></i><i></i></span>0.3 W</td><td><span class="m m3" role="img" aria-label="טוב"><i></i><i></i><i></i></span>0.3 W</td><td><span class="m m2" role="img" aria-label="בינוני"><i></i><i></i><i></i></span>עד 25 W</td></tr>
             <tr><th scope="row">בטוח ומוסבר</th><td><span class="m m3" role="img" aria-label="טוב"><i></i><i></i><i></i></span>כן</td><td><span class="m m2" role="img" aria-label="בינוני"><i></i><i></i><i></i></span>חלקית</td><td><span class="m m1" role="img" aria-label="חלש"><i></i><i></i><i></i></span>קופסה שחורה</td></tr>
           </tbody>
         </table>
       </div>
     </div>
     <div class="view" id="tv1" hidden>
-      <p class="lead" style="max-width:44em">Karunasena ועמיתיו (2020) החליפו את ה-PID של מערכת ריחוף מגנטי ברשת עם שתי שכבות נסתרות, 20 ו-10 נוירונים. הרשת אומנה על 30,000 דגימות שנאספו כשבקר PD הפעיל את המערכת.</p>
-      <div class="keyline"><span style="--c:var(--label-2)"><i></i>PID ‏(Kp 4, Ki 2, Kd 0.2)</span><span style="--c:var(--ai-hi)"><i></i>רשת נוירונים</span></div>
+      <p class="lead" style="max-width:46em">מדדנו את שלוש השיטות על אותו מודל ובאותם תרחישים: מדרגה של 15°, ועומס צד קבוע.</p>
+      <div class="keyline"><span style="--c:var(--label-2)"><i></i>PID קבוע (3, 5, 0.5)</span><span style="--c:var(--i)"><i></i>PID + רשת מכווננת</span><span style="--c:var(--ai-hi)"><i></i>רשת לומדת</span></div>
       <div class="bars">
-        <div><h3>חריגה מעבר ליעד<em>פחות זה טוב יותר</em></h3><div class="pair"><div style="--c:var(--label-2);--w:100%"><i></i><b>27%</b></div><div style="--c:var(--ai-hi);--w:10.4%"><i></i><b>2.8%</b></div></div></div>
-        <div><h3>זמן התייצבות<em>פחות זה טוב יותר</em></h3><div class="pair"><div style="--c:var(--label-2);--w:100%"><i></i><b>5.71 s</b></div><div style="--c:var(--ai-hi);--w:19.6%"><i></i><b>1.12 s</b></div></div></div>
-        <div><h3>זמן עלייה<em>פחות זה מהיר יותר</em></h3><div class="pair"><div style="--c:var(--label-2);--w:21.7%"><i></i><b>0.10 s</b></div><div style="--c:var(--ai-hi);--w:100%"><i></i><b>0.46 s</b></div></div></div>
+        <div><h3>חריגה מעבר ליעד<em>פחות זה טוב יותר</em></h3><div class="pair"><div style="--c:var(--label-2);--w:100%"><i></i><b>31.7%</b></div><div style="--c:var(--i);--w:22%"><i></i><b>7.0%</b></div><div style="--c:var(--ai-hi);--w:45%"><i></i><b>14.2%</b></div></div></div>
+        <div><h3>זמן התייצבות<em>פחות זה טוב יותר</em></h3><div class="pair"><div style="--c:var(--label-2);--w:100%"><i></i><b>1.51 s</b></div><div style="--c:var(--i);--w:24.5%"><i></i><b>0.37 s</b></div><div style="--c:var(--ai-hi);--w:31%"><i></i><b>0.47 s</b></div></div></div>
+        <div><h3>סטייה תחת עומס קבוע<em>אפס זה הכי טוב</em></h3><div class="pair"><div style="--c:var(--label-2);--w:1%"><i></i><b>0°</b></div><div style="--c:var(--i);--w:1%"><i></i><b>0°</b></div><div style="--c:var(--ai-hi);--w:100%"><i></i><b>2.1°</b></div></div></div>
       </div>
-      <p class="say" style="min-height:0;max-width:44em">הרשת רגועה יותר ומתייצבת מהר פי חמישה. ה-PID מגיב מהר פי ארבעה. אף אחד לא מנצח בכל המדדים.</p>
+      <p class="say" style="min-height:0;max-width:46em">ה-PID הקבוע מאפס סטייה אבל איטי. הרשת מהירה, אבל בלי I נשארת סטייה. השילוב עמד בהכי הרבה דרישות: 4 מתוך 5. גם Karunasena ועמיתיו (2020) מצאו תמונה דומה במערכת ריחוף מגנטי.</p>
     </div>
     <div class="view" id="tv2" hidden>
       <div class="quiz" id="quiz">
@@ -698,9 +676,10 @@ kbd{font-family:var(--f-num);font-size:.78rem;font-weight:600;direction:ltr;unic
 </section>
 
 <!-- 9 -->
-<section class="st end" id="s9">
+<section class="st end" id="s6">
   <div class="wrap full"><div class="col" style="gap:2rem">
     <p class="eyebrow">סיכום</p>
+    <p class="rq"><b>התשובה לשאלת המחקר:</b> אף שיטה לא עמדה בכל הדרישות. בתנאים קבועים PID מספיק, בתנאים משתנים השילוב עדיף, ולרשת לבד חסר אינטגרטור.</p>
     <ul class="takes">
       <li><b>PID כשאפשר.</b><span>פשוט, זול, מובן, ומספיק לרוב מערכות הייצוב בעולם.</span></li>
       <li><b>למידה כשחייבים.</b><span>כשהמערכת לא-ליניארית, משתנה, או נדחפת לקצה היכולת שלה.</span></li>
@@ -722,53 +701,47 @@ kbd{font-family:var(--f-num);font-size:.78rem;font-weight:600;direction:ltr;unic
         <li>Mania, H., Guy, A., Recht, B. (2018). Simple random search provides a competitive approach to reinforcement learning. <i>NeurIPS</i>. <a href="https://arxiv.org/abs/1803.07055" target="_blank" rel="noopener">arXiv:1803.07055</a></li>
       </ol>
     </div>
-    <p class="cap" style="max-width:62em">ההדגמות הן סימולציה של ציר אחד שרצה בדפדפן, לא מודל של רחפן מסוים. כל המספרים בתחנות 1 עד 6 מחושבים בזמן אמת, וזמני הטיסה בתחנה 7 הם הערכה ממודל פשוט. מספרי המאמרים מצוטטים מהמקורות. אימון הרשת משתמש בחיפוש אקראי מהסוג שתיארו Mania ועמיתיו.</p>
+    <p class="cap" style="max-width:62em">ההדגמות הן סימולציה של ציר אחד שרצה בדפדפן, לא מודל של רחפן מסוים. כל המספרים בתחנות 0 עד 5 מחושבים בזמן אמת על המודל המלא, כולל אי-הליניאריות והרוויה. ערכי ההספק בטבלת ההשוואה לקוחים מגיליונות הנתונים של היצרנים. מספרי המאמרים מצוטטים מהמקורות. אימון הרשת משתמש בחיפוש אקראי מהסוג שתיארו Mania ועמיתיו.</p>
   </div></div>
 </section>
 </main>
 
 <!-- the floating controls of each station -->
 <div class="docks" id="docks">
-  <div class="dock glass" id="d1">
+  <div class="dock glass" id="d0">
     <div class="pad" id="pad" role="slider" tabindex="0" aria-label="הטיית הרחפן. גררו ימינה או שמאלה, או השתמשו במקשי החצים" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><span>שמאלה</span><i class="knob" id="knob"></i><span>ימינה</span></div>
     <button class="btn primary" id="chGo" type="button">אני מחזיק/ה</button>
   </div>
-  <div class="dock glass" id="d2">
+  <div class="dock glass" id="d1">
     <div class="seg" id="lpSeg" role="group" aria-label="מהירות ההדגמה"><button type="button" aria-pressed="true">הילוך איטי</button><button type="button" aria-pressed="false">מהירות אמיתית</button></div>
     <button class="btn" id="lpGust" type="button">משב רוח</button>
   </div>
-  <div class="dock glass" id="d3">
+  <div class="dock glass" id="d2">
     <div class="seg" id="presets" role="group" aria-label="ניסויים, לפי הסדר">
-      <button type="button" data-p="p" aria-pressed="true">רק P</button><button type="button" data-p="pd" aria-pressed="false">P + D</button><button type="button" data-p="load" aria-pressed="false">+ מטען</button><button type="button" data-p="pid" aria-pressed="false">P + I + D</button><button type="button" data-p="wild" aria-pressed="false">מוגזם</button>
+      <button type="button" data-p="p" aria-pressed="true">רק P</button><button type="button" data-p="pd" aria-pressed="false">P + D</button><button type="button" data-p="load" aria-pressed="false">+ מטען</button><button type="button" data-p="pid" aria-pressed="false">P + I + D</button><button type="button" data-p="wild" aria-pressed="false">ערכי קיצון</button>
     </div>
     <span class="dsep" aria-hidden="true"></span>
     <button class="btn" id="gustB" type="button">משב רוח</button>
     <button class="btn" id="tuneB" type="button" aria-expanded="false" aria-controls="tune">כוונון ידני</button>
   </div>
-  <div class="dock glass" id="d4">
-    <div class="seg" id="nnSeg" role="group" aria-label="מה מוצג"><button type="button" aria-pressed="true">נוירון אחד</button><button type="button" aria-pressed="false">רשת</button><button type="button" aria-pressed="false">אימון</button></div>
-  </div>
-  <div class="dock glass" id="d5">
-    <div class="seg" id="gvSeg" role="group" aria-label="איך הרשת מכווננת"><button type="button" aria-pressed="true">מאומנת מראש</button><button type="button" aria-pressed="false">לומד בטיסה</button></div>
+  <div class="dock glass" id="d3">
+    <div class="seg" id="gvSeg" role="group" aria-label="מה מוצג"><button type="button" aria-pressed="true">מה זו רשת</button><button type="button" aria-pressed="false">רשת מכווננת PID</button></div>
     <span class="dsep" aria-hidden="true"></span>
+    <div class="seg" id="nnSeg" role="group" aria-label="מה מוצג"><button type="button" aria-pressed="true">נוירון אחד</button><button type="button" aria-pressed="false">רשת</button><button type="button" aria-pressed="false">אימון</button></div>
     <button class="btn primary" id="gsGo" type="button">אספו דוגמאות ואמנו</button>
     <button class="btn" id="adLoad" type="button" aria-pressed="false">מטען בצד</button>
     <button class="btn" id="adBatt" type="button" aria-pressed="false">סוללה חלשה</button>
-    <button class="btn" id="adFast" type="button" aria-pressed="false" hidden>למידה מהירה פי 8</button>
-    <button class="btn" id="adReset" type="button">אפסו</button>
+        <button class="btn" id="adReset" type="button">אפסו</button>
   </div>
-  <div class="dock glass" id="d6">
+  <div class="dock glass" id="d4">
     <button class="btn primary" id="swGo" type="button">התחילו אימון</button>
     <button class="btn" id="swGust" type="button" disabled>משב רוח</button>
     <button class="btn" id="swWind" type="button" aria-pressed="false" disabled>רוח צד קבועה</button>
     <span class="dsep" aria-hidden="true"></span>
     <button class="btn" id="swReset" type="button">אפסו</button>
   </div>
-  <div class="dock glass" id="d7">
-    <div class="seg" id="hwSeg" role="group" aria-label="מה רץ על הרחפן"><button type="button" aria-pressed="true">PID</button><button type="button" aria-pressed="false">רשת קטנה</button><button type="button" aria-pressed="false">ראייה, TX2</button><button type="button" aria-pressed="false">Orin NX</button></div>
-  </div>
-  <div class="dock glass" id="d8">
-    <div class="seg" id="tvSeg" role="group" aria-label="תצוגות"><button type="button" aria-pressed="true">השוואה</button><button type="button" aria-pressed="false">מה נמדד</button><button type="button" aria-pressed="false">הצבעה</button></div>
+  <div class="dock glass" id="d5">
+    <div class="seg" id="tvSeg" role="group" aria-label="תצוגות"><button type="button" aria-pressed="true">השוואה</button><button type="button" aria-pressed="false">מה מדדנו</button><button type="button" aria-pressed="false">הצבעה</button></div>
   </div>
   <div class="pop glass" id="tune" role="group" aria-label="כוונון ידני">
     <div class="gain" style="--c:var(--p)"><span class="chip">P</span><label for="kp"><b>Kp</b><span>השגיאה של עכשיו</span></label><input type="range" id="kp" min="0" max="8" step="0.1" value="2"><output id="kpO" for="kp">2.0</output></div>

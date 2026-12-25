@@ -18,24 +18,18 @@ let viaKey = false; // true while a key press is being handled: what a key opens
 // shot: [azimuth°, elevation°, distance, x offset, y offset, explode, stand, twin, dim, spin, swarm]
 // need: how many world units have to fit in the part of the screen the text leaves free
 const ST = [
-  { name: 'פתיחה', sec: 15, shot: [28, 12, 7.4, -.2, -.03, 0, 0, 0, 0, 1, 0],
-    say: 'מי ניסה פעם לאזן מטאטא על כף היד? רחפן עושה את זה כל הזמן, עם ארבעה מנועים, ובלי להתעייף.', act: '״התחילו״ מפעיל את השעון ועובר לתחנה 1. ↓ ↑ עוברים תחנה, ← → בין הכפתורים, רווח בוחר. ? מציג את כל המקשים.' },
-  { name: 'האתגר', sec: 30, need: 6.8, shot: [12, 8, 7.6, -.23, .03, 0, 1, 0, 0, 0, 0],
-    say: 'בקשו מתנדב. בני אדם מגיבים בערך ברבע שנייה, וזה איטי מדי. צריך משהו שמודד ומתקן לבד.', act: '״אני מחזיק/ה״ וגוררים את הידית. אחרי הנפילה הבקר חוזר לבד.' },
+  { name: 'פתיחה', sec: 40, need: 6.8, shot: [12, 8, 7.6, -.23, .03, 0, 1, 0, 0, 0, 0],
+    say: 'מי ניסה פעם לאזן מטאטא על כף היד? רחפן עושה את זה כל הזמן. בקשו מתנדב. בני אדם מגיבים בערך ברבע שנייה, וזה איטי מדי. צריך משהו שמודד ומתקן לבד.', act: '״אני מחזיק/ה״ וגוררים את הידית. אחרי הנפילה הבקר חוזר לבד.' },
   { name: 'הלולאה', sec: 20, need: 7.4, shot: [-30, 24, 9.6, -.2, 0, 1, 0, 0, 0, 0, 0],
     say: 'מודדים, מחשבים, מתקנים. כל סיבוב מקטין את השגיאה קצת. הסוד הוא לא החוכמה של כל סיבוב אלא הקצב.', act: 'תנו לסיבוב או שניים לרוץ בהילוך איטי (כשש שניות לסיבוב), ואז ״מהירות אמיתית״ ו״משב רוח״.' },
   { name: 'מעבדת PID', sec: 50, need: 7.2, shot: [12, 8, 7.8, -.25, .03, 0, 1, 0, 0, 0, 0],
-    say: 'לפני כל לחיצה שאלו את הכיתה מה יקרה. P לבד מתנדנד. D מרגיע. I סוגר את הפער שנשאר. הגרף מראה מאיפה כל איבר לוקח את המידע: עכשיו, עבר, עתיד.', act: 'לפי הסדר: רק P, ‏P + D, ‏+ מטען, ‏P + I + D, מוגזם. ״משב רוח״ בכל שלב. ״כוונון ידני״ פותח את שלושת המחוונים.' },
-  { name: 'מה זו רשת', sec: 20, shot: [12, 8, 7.8, -.25, .03, 0, 1, 0, .96, 0, 0],
-    say: 'לפני שנראה רשתות על הרחפן: נוירון כופל כל כניסה במשקל, מחבר, ומחליט כמה חזק להגיב. רשת היא הרבה כאלה בשכבות. אימון הוא הזזת המשקלים עד שהתשובות נכונות. זה הכול.', act: '1 נוירון אחד, 2 רשת, 3 אימון. אפשר לעבור ביניהם עם ← → ורווח.' },
-  { name: 'רשת מכווננת', sec: 50, need: 10.6, shot: [8, 10, 11.5, -.24, .03, 0, 1, 1, 0, 0, 0],
-    say: 'שתי דרכים לתת לרשת לכוונן PID. מאומנת מראש: אוספים דוגמאות בסימולטור, והרשת לומדת מהן בירידה בגרדיאנט, כמו שמאמנים כל רשת. לומד בטיסה: נוירון אחד שמעדכן את המקדמים בזמן אמת.', act: '״אספו דוגמאות״, ״אמנו את הרשת״, ואז ״מטען בצד״ ו״סוללה חלשה״. הדגישו שהמטען הזה לא היה בדוגמאות והרשת משלימה. אם יש זמן: ״לומד בטיסה״.' },
+    say: 'לפני כל לחיצה שאלו את הכיתה מה יקרה. P לבד מתנדנד. D מרגיע. I סוגר את הפער שנשאר. הגרף מראה מאיפה כל איבר לוקח את המידע: עכשיו, עבר, עתיד.', act: 'לפי הסדר: רק P, ‏P + D, ‏+ מטען, ‏P + I + D, ערכי קיצון. בכל שלב להגיד מה קורה כשהמקדם גדול או קטן מדי. ״משב רוח״ בכל שלב. ״כוונון ידני״ פותח את שלושת המחוונים.' },
+  { name: 'רשת מכווננת', sec: 65, need: 10.6, shot: [8, 10, 11.5, -.24, .03, 0, 1, 1, 0, 0, 0],
+    say: 'לפני שנראה רשתות על הרחפן: נוירון כופל כל כניסה במשקל, מחבר, ומחליט כמה חזק להגיב. רשת היא הרבה כאלה בשכבות. אימון הוא הזזת המשקלים עד שהתשובות נכונות. זה הכול. ואז ״רשת מכווננת PID״: אוספים דוגמאות בסימולטור, והרשת לומדת מהן בירידה בגרדיאנט לבחור Kp, Ki, Kd לפי העומס והסוללה.', act: '״אספו דוגמאות״, ״אמנו את הרשת״, ואז ״מטען בצד״ ו״סוללה חלשה״. הדגישו שהמטען הזה לא היה בדוגמאות והרשת משלימה.' },
   { name: 'רשת לומדת', sec: 45, shot: [-16, 36, 58, -.2, -.04, 0, 1, 0, 0, 0, 1],
-    say: 'כאן אין תשובה נכונה להעתיק, רק ציון. זו למידת חיזוק: מנסים, מדרגים, ומזיזים את המשקלים לכיוון מי שהצליח. ספרו בקול את ההתרסקויות: זה המחיר, ולכן מאמנים בסימולטור.', act: '״התחילו אימון״, כ-20 שניות. הצביעו על שלושת השלבים ועל הרשת שמשמאל. אחר כך ״רוח צד קבועה״ כדי להראות מה הרשת לא למדה.' },
-  { name: 'על הרחפן', sec: 40, shot: [120, 28, 13, 0, 0, 0, 1, 0, .96, 0, 0],
-    say: 'רשת בקרה קטנה כמעט לא עולה כלום: היא נכנסת לשבב שכבר יש ברחפן. המחיר מגיע כשהרשת צריכה לראות: מחשב GPU של 10 עד 25 וואט, ומשקל שהמנועים צריכים להרים. המשקל עולה יותר זמן טיסה מהחשמל של המחשב.', act: 'לפי הסדר: PID, רשת בקרה קטנה, רשת ראייה, Orin NX. עצרו על זמן הטיסה.' },
+    say: 'כאן אין תשובה נכונה להעתיק, רק ציון. זו למידת חיזוק: מנסים, מדרגים, ומזיזים את המשקלים לכיוון מי שהצליח. ספרו בקול את ההתרסקויות: זה המחיר, ולכן מאמנים בסימולטור.', act: '״התחילו אימון״, כ-20 שניות. הצביעו על שלושת השלבים, ואז על הקירוב הליניארי: הרשת למדה בקר PD בלי I. אחר כך ״רוח צד קבועה״ כדי להראות מה הרשת לא למדה.' },
   { name: 'השוואה', sec: 30, shot: [140, 30, 14, 0, 0, 0, 1, 0, .93, 0, 0],
-    say: 'אין שיטה שמנצחת בכל שורה. הבחירה תלויה במה שיקר לכם: זמן פיתוח, ביצועים, או היכולת להוכיח שזה בטוח.', act: '״מה נמדד״ מציג את מדידות הריחוף המגנטי. ״הצבעה״: הכיתה מצביעה, ורק אז לוחצים.' },
+    say: 'אין שיטה שמנצחת בכל שורה. הבחירה תלויה במה שיקר לכם: זמן פיתוח, ביצועים, או היכולת להוכיח שזה בטוח.', act: '״מה מדדנו״ מציג את המדידות שלנו על הסימולציה. ״הצבעה״ רק אם נשאר זמן.' },
   { name: 'סיכום', sec: 0, shot: [180, 34, 16, 0, 0, 0, 1, 0, .93, 0, 0],
     say: 'PID כשאפשר, למידה כשחייבים, ולרוב שילוב של השניים.', act: 'המקורות למטה, לשאלות מהקהל.' },
 ];
@@ -133,7 +127,7 @@ const ch = { acc: 0, k: 0, s: makePlant(0), c: makePID(), par: { ...BASE }, g: {
     this.mode = m; const go = $('#chGo'), say = $('#chSay');
     if (m === 'manual'){ this.tAir = 0; this.c = makePID(); go.textContent = 'תנו לבקר'; say.innerHTML = '<b>אתם על ההגה.</b> גררו ימינה ושמאלה, או החזיקו את מקשי החצים.'; }
     else if (m === 'fallen'){ go.textContent = 'אני מחזיק/ה'; say.innerHTML = `<b>נפל אחרי <span class="num">${fmt(this.tAir)}</span> שניות.</b> הבקר חוזר לתפקיד.`; }
-    else { this.c = makePID(); go.textContent = 'אני מחזיק/ה'; if (this.tAir === 0) say.textContent = 'כרגע בקר PID מחזיק אותו ישר, גם כשהרוח מכה.'; else say.innerHTML = `<b>הבקר מחזיק.</b> הוא מודד ומתקן 240 פעמים בשנייה. אתם החזקתם <span class="num">${fmt(this.tAir)}</span> שניות.`; }
+    else { this.c = makePID(); go.textContent = 'אני מחזיק/ה'; if (this.tAir === 0) say.textContent = 'הבקר בפעולה: בקר PID מחזיק את הרחפן ישר, גם כשהרוח מכה.'; else say.innerHTML = `<b>הבקר בפעולה.</b> הוא מודד ומתקן 240 פעמים בשנייה. אתם החזקתם <span class="num">${fmt(this.tAir)}</span> שניות.`; }
   },
   paint(){ $('#chT').textContent = fmt(this.tAir); $('#chBest').textContent = fmt(this.best); },
 };
@@ -189,11 +183,11 @@ $('#lpGust').addEventListener('click', () => { lp.gust(); lp.phase = 0; lp.tp = 
 
 /* --- station 3: the PID lab --- */
 const PRESETS = {
-  p:    { g: [2, 0, 0],    load: false, say: '<b>רק P:</b> מתקן לפי הפער של עכשיו. הוא חוצה את היעד, חוזר, ושוב. אין מה שיבלום את התנופה, אז הוא לא נרגע.' },
-  pd:   { g: [3, 0, .45],  load: false, say: '<b>הוספנו D:</b> הוא מסתכל לאן הזווית הולכת ובולם מראש. הרחפן נרגע מהר, אבל עוצר קצת יותר ממעלה אחרי היעד ונשאר שם.' },
-  load: { g: [3, 0, .45],  load: true,  say: '<b>מטען בצד אחד:</b> הפער גדל לכ-4.5°. כדי להחזיק נגד המטען צריך כוח קבוע, ו-P נותן כוח רק כשיש שגיאה.' },
-  pid:  { g: [3, 5, .5],   load: true,  say: '<b>הוספנו I:</b> הוא צובר את השטח שבין היעד לזווית ודוחף עד שהפער נעלם. המחיר: חריגה גדולה יותר בדרך.' },
-  wild: { g: [7, 0, .05],  load: false, say: '<b>יותר מדי P:</b> המנועים מגיעים לרוויה והרחפן מיטלטל מצד לצד. תיקון חזק מדי גרוע כמו תיקון חלש מדי.' },
+  p:    { g: [2, 0, 0],    load: false, say: '<b>בקר P בלבד:</b> מתקן לפי גודל השגיאה ברגע הנוכחי ומקטין את הפער. לרוב ישאיר סטייה קטנה, וכאן הוא גם חוצה את היעד וחוזר, כי אין מה שיבלום את התנופה.<br><small><b>K<sub>p</sub> גדול מדי:</b> תנודות מהירות. <b>קטן מדי:</b> תגובה איטית, והרחפן נסחף ברוח.</small>' },
+  pd:   { g: [3, 0, .45],  load: false, say: '<b>הוספנו D:</b> הוא מסתכל לאן הזווית הולכת ובולם מראש. הרחפן נרגע מהר, אבל עוצר קצת לפני היעד ונשאר שם.<br><small><b>K<sub>d</sub> גדול מדי:</b> מגביר רעידות קטנות ורעש. <b>קטן מדי:</b> אחרי משב הרחפן חוצה את נקודת האיזון ומתנדנד.</small>' },
+  load: { g: [3, 0, .45],  load: true,  say: '<b>מטען בצד אחד:</b> מדמה כוח קבוע, כמו מטען לא מאוזן או רוח צד. הפער גדל לכ-4.5°: כדי להחזיק נגד המטען צריך כוח קבוע, ו-P ו-D נותנים כוח רק כשיש שגיאה או תנועה. זה בדיוק המצב שבשבילו צריך את I.' },
+  pid:  { g: [3, 5, .5],   load: true,  say: '<b>הוספנו I:</b> הוא צובר את השטח שבין היעד לזווית ודוחף עד שהפער נעלם, גם עם המטען. המחיר: חריגה גדולה יותר בדרך.<br><small><b>K<sub>i</sub> גדול מדי:</b> נדנוד איטי, וזינוק לצד השני כשהרוח נפסקת. <b>קטן מדי:</b> לא מתיישר מול רוח קבועה.</small>' },
+  wild: { g: [7, 0, .05],  load: false, say: '<b>ערכי קיצון</b> (בהדגמה: P גדול מדי, והמנועים ברוויה)<br><small><b>P</b> גבוה מדי: תיקון חזק מדי, תנודות מהירות שעלולות להפוך את הרחפן ולחמם את המנועים. נמוך מדי: מגיב לאט ונסחף ברוח.<br><b>I</b> גבוה מדי: מתנדנד לאט כמו מטוטלת, וכשהרוח נפסקת מזנק לכיוון הנגדי. נמוך מדי: לא מתיישר מול רוח קבועה ונשאר בסחיפה.<br><b>D</b> גבוה מדי: מגביר רעידות קטנות, שוחק את המנועים וגורם לזמזום. נמוך מדי: אחרי עצירה חדה או משב חזק הרחפן "נזרק" מעבר לנקודת האיזון ומתנדנד.</small>' },
 };
 const lab = { acc: 0, k: 0, s: makePlant(0), c: makePID(), par: { ...BASE, d: 0 }, g: { kp: 2, ki: 0, kd: 0 }, sp: 15, spNext: null, tStep: 0, noise: false, rnd: mulberry32(9), kick: 0, gs: 1,
   out: { u: 0, P: 0, I: 0, D: 0, e: 0, sat: false }, sat: 0,
@@ -300,9 +294,12 @@ const ad = { acc: 0, k: 0, t: 0, r: 0, sa: makePlant(0), sb: makePlant(0), pid: 
 };
 toggle('#adLoad', on => { ad.par.d = on ? 400 : 0; gs.ui(); });
 toggle('#adBatt', on => { ad.par.eff = on ? .55 : 1; gs.ui(); });
-toggle('#adFast', on => { ad.rate = on ? 8 : 1; });
+
 $('#adReset').addEventListener('click', () => { ad.reset(); if (ad.mode === 'pre') gs.reset(); });
-const gvSeg = segmented($('#gvSeg'), i => { $('#gvLead').textContent = i ? 'גישה אחרת, בלי אימון מראש: המקדמים הם שלושת המשקלים של נוירון אחד, והוא מעדכן אותם תוך כדי טיסה.' : 'PID שכוונן לסוללה מלאה מתקשה כשהתנאים משתנים. רשת קטנה לומדת איזה מקדמים מתאימים לכל מצב.'; ad.mode = i ? 'online' : 'pre'; $('#gv0').hidden = !!i; $('#gv1').hidden = !i; $('#gsGo').hidden = !!i; $('#adFast').hidden = !i; ad.reset(); ad.last = ''; resizeAll(); });
+const GV_H = ['מה זו בכלל רשת נוירונים?', 'רשת שמכווננת PID.'], GV_L = ['PID פועל לפי נוסחה מתמטית קבועה שמהנדס כתב. רשת נוירונים מבוססת על למידת מכונה, ומתאימה את עצמה לנתונים.', 'PID שכוונן לסוללה מלאה מתקשה כשהתנאים משתנים. רשת קטנה לומדת איזה מקדמים מתאימים לכל מצב.'];
+function gvView(i){ if ($('#gvH').textContent.replace(/\s+/g, ' ').trim() !== GV_H[i]) splitH($('#gvH'), GV_H[i]); $('#gvLead').textContent = GV_L[i]; ad.mode = 'pre'; $('#gvN').hidden = i !== 0; $('#gv0').hidden = i !== 1; $('#gv1').hidden = true;
+  $('#nnSeg').hidden = i !== 0; $('#gsGo').hidden = i !== 1; ['#adLoad', '#adBatt', '#adReset'].forEach(s => { $(s).hidden = i === 0; }); ad.reset(); ad.last = ''; resizeAll(); }
+const gvSeg = segmented($('#gvSeg'), gvView);
 
 /* --- station 4, first view: collect examples in the simulator, then train a small network on them by gradient descent --- */
 const GS_N = GS_D.length * GS_E.length, GS_EP = 1500;
@@ -413,7 +410,7 @@ const sw = { pop: null, state: 'idle', acc: 0, tSel: 0, tDone: 99, par: { ...BAS
     if (ls !== this.ls){ this.ls = ls; $$('#swSteps li').forEach((li, j) => li.classList.toggle('on', j === ls)); }
     this.drawBars(); this.drawNet();
   },
-  resize(){ this.bars = fit($('#swBars')); this.net = fit($('#swNet')); },
+  resize(){ this.bars = fit($('#swBars')); this.net = $('#swNet') ? fit($('#swNet')) : null; },
   drawBars(){
     const f = this.bars, cv = $('#swBars'); if (!f || f.w < 40) return; const c = cv.getContext('2d'), W = f.w, H = f.h, p = this.pop, h = p.hist, run = this.state === 'run';
     c.setTransform(f.d, 0, 0, f.d, 0, 0); c.clearRect(0, 0, W, H);
@@ -539,7 +536,7 @@ const ART = [
 const NN_SAY = [
   '<b>נוירון אחד</b> מקבל מספרים, כאן הזווית וקצב הסיבוב. הוא כופל כל אחד ב<b>משקל</b>, מחבר הכול, ומחליט כמה חזק להגיב. המשקלים קובעים מה הוא יעשה.',
   '<b>רשת</b> היא הרבה נוירונים בשכבות. כל קו הוא משקל אחד, וכל נוירון מעביר את התשובה שלו לשכבה הבאה. ככה הרשת יכולה לתאר התנהגויות שנוסחה פשוטה לא מתארת.',
-  '<b>אימון:</b> בהתחלה המשקלים אקראיים והתשובות גרועות. משווים לתשובה הנכונה, ומזיזים כל משקל קצת בכיוון שמקטין את הטעות. אחרי מאות סבבים הרשת עונה טוב, בלי שמישהו כתב לה את הנוסחה.',
+  '<b>אימון:</b> בהתחלה המשקלים אקראיים והתשובות גרועות. בכל פעם הרשת בודקת עד כמה טעתה ומתקנת את עצמה לפעם הבאה, ואחרי מאות ניסיונות היא מגיעה לשגיאה מזערית.',
 ];
 const NN_L = [2, 5, 5, 1];
 /* the training view is a real training run, not an imitation of one. The network starts from random weights and learns, by gradient
@@ -678,7 +675,7 @@ const hw = { i: 0, f: null, a: [1, 0, 0], tmax: hwFly(HW[0]).t,
     c.font = `600 ${Math.round(L.fs * .8)}px ${MONO}`; c.fillStyle = L2; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText(`×${Math.round(m.zoom / L.sc)}`, m.x - m.r * .72 - 4, m.y + m.r * .72);
   },
 };
-const hwSeg = segmented($('#hwSeg'), i => hw.set(i));
+
 
 /* --- station 7: the price of each approach --- */
 const tvSeg = segmented($('#tvSeg'), i => { [0, 1, 2].forEach(j => { $('#tv' + j).hidden = j !== i; }); measure(); });
@@ -1035,7 +1032,7 @@ function makeStage(){
     flat: false, snap: false, hl: -1, live: false, rig: [A, B], proj, k: [0, 0, 0, 0],
     resize(){ W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); narrow = W < 860; if (post.on) post.size();
       // keep each rig, and what is drawn around it, inside the part of the screen the text leaves free
-      const colEl = $('#s1 .col'), cw = colEl ? colEl.getBoundingClientRect().width : W * .4, free = clamp(1 - (cw + 40) / W, .3, .75), k = 2 * Math.tan(FOV * Math.PI / 360) * cam.aspect;
+      const colEl = $('#s0 .col'), cw = colEl ? colEl.getBoundingClientRect().width : W * .4, free = clamp(1 - (cw + 40) / W, .3, .75), k = 2 * Math.tan(FOV * Math.PI / 360) * cam.aspect;
       SH = ST.map(s => { const sh = s.shot.slice(); if (!narrow && s.need){ sh[3] = free / 2 - .5; sh[2] = Math.max(sh[2], s.need / (free * k)); } return sh; }); },
     gust(sg){ if (RM || !this.live) return; shake = 1; shSg = sg; for (const s of streaks){ s.life = .55 + Math.random() * .2; s.v = sg * (13 + Math.random() * 8); s.o.position.set(-sg * (3.5 + Math.random() * 3.5), -.6 + Math.random() * 2.2, -1.6 + Math.random() * 3.2); s.o.visible = true; } },
     bump(sg){ if (RM || !this.live) return; shake = 1.5; shSg = sg; },                       // a crash is felt in the camera
@@ -1065,13 +1062,13 @@ function makeStage(){
       for (let k = 0; k < NS; k++) cur[k] += (tgt[k] - cur[k]) * a;
       const [az0, el, dist, ox, oy, ex, stand, twin, dim, spin, swp] = cur, az = az0 + (RM ? 0 : Math.sin(tt * .33) * 4 * ex); // over the opened-up drone the camera drifts a few degrees, so its layers slide past each other
       if (!RM && !paused && spin > .02) yaw += dt * .32 * spin; else if (spin <= .02){ const yt = Math.round(yaw / (Math.PI * 2)) * Math.PI * 2; yaw += (yt - yaw) * (1 - Math.exp(-dt * 5)); }
-      const w = i => clamp(1 - Math.abs(f - i) * 2.6, 0, 1); this.k[0] = w(1); this.k[1] = w(2) * ex; this.k[2] = w(3); this.k[3] = w(5) * twin;
+      const w = i => clamp(1 - Math.abs(f - i) * 2.6, 0, 1); this.k[0] = w(0); this.k[1] = w(1) * ex; this.k[2] = w(2); this.k[3] = w(3) * twin;
       const sc = 1 - (1 - SWL.s) * swp; // on the way to the field the hero drone shrinks into one of the many
       poseRig(A, ex, stand, -1.95 * twin, swp > .93 ? 0 : 1, sc, inA, dt, paused, this.k[1], this.hl, intro); A.root.rotation.y = yaw;
       poseRig(B, 0, stand, 1.95 * twin, twin, sc, inB, dt, paused, 0, -1);
       const kp = 1 - Math.exp(-dt * 2.6); plx += (ptx - plx) * kp; ply += (pty - ply) * kp;
       ctr.set(0, .62 + ex * .5 + (1 - stand) * .5 - 1.9 * swp, 0); const ar = (az + plx * 3.2) * Math.PI / 180, er = (el - ply * 1.5) * Math.PI / 180;
-      aiK += ((st === 5 || st === 6 ? 1 : 0) - aiK) * (1 - Math.exp(-dt * 2)); rim.color.copy(cRim).lerp(cRimAI, aiK * .7); warm.color.copy(cWarm).lerp(cWarmAI, aiK);
+      aiK += ((st === 3 || st === 4 ? 1 : 0) - aiK) * (1 - Math.exp(-dt * 2)); rim.color.copy(cRim).lerp(cRimAI, aiK * .7); warm.color.copy(cWarm).lerp(cWarmAI, aiK);
       if (!paused && !RM){ dust[0].rotation.y = tt * .017; dust[1].rotation.y = -tt * .011; dust[0].position.y = Math.sin(tt * .13) * .3; dust[1].position.y = Math.cos(tt * .09) * .3; }
       dustM.opacity = .42 * (1 - swp); ringM.opacity = .22 * (1 - swp) * (1 - .6 * ex); warm.intensity = (narrow ? .55 : .95) * (1 - .85 * swp);
       cam.position.set(ctr.x + dist * Math.sin(ar) * Math.cos(er), ctr.y + dist * Math.sin(er), ctr.z + dist * Math.cos(ar) * Math.cos(er)); cam.lookAt(ctr); cam.updateMatrixWorld();
@@ -1117,12 +1114,12 @@ function makeFlat(){
     gust(){},
     parts(){ const p = (lx, ly) => { const t = A.th * Math.PI / 180, c = Math.cos(t), s = Math.sin(t); return proj(A.x + lx * c + ly * s, A.y - lx * s + ly * c); }; return { imu: p(-.1, HB + .2), fc: p(.1, HB), mL: p(-1.12, HB), mR: p(1.12, HB), tL: [p(-1.12, HB + .3), p(-1.12, HB + 1.3)], tR: [p(1.12, HB + .3), p(1.12, HB + 1.3)] }; },
     update(dt, f, st, inA, inB){
-      const colEl = $('#s1 .col'), cw = colEl ? colEl.getBoundingClientRect().width : W * .4, free = narrow ? 1 : clamp(1 - (cw + 40) / W, .3, .75), twin = st === 5 ? 1 : 0, w = i => clamp(1 - Math.abs(f - i) * 2.6, 0, 1);
-      S = Math.min(free * W / (twin ? 10.6 : 7.2), H / (narrow ? 14 : 8)); cx = free * W / 2; cy = narrow ? H * .26 : H * .5; this.st = st; this.sw = w(6);
-      this.k[0] = w(1); this.k[1] = w(2); this.k[2] = w(3); this.k[3] = w(5);
-      const a = 1 - Math.exp(-dt * 30); A.x = -1.95 * twin; B.x = 1.95 * twin; B.on = twin > 0; A.on = st >= 1 && st <= 5 && st !== 4;
+      const colEl = $('#s0 .col'), cw = colEl ? colEl.getBoundingClientRect().width : W * .4, free = narrow ? 1 : clamp(1 - (cw + 40) / W, .3, .75), twin = st === 3 ? 1 : 0, w = i => clamp(1 - Math.abs(f - i) * 2.6, 0, 1);
+      S = Math.min(free * W / (twin ? 10.6 : 7.2), H / (narrow ? 14 : 8)); cx = free * W / 2; cy = narrow ? H * .26 : H * .5; this.st = st; this.sw = w(4);
+      this.k[0] = w(0); this.k[1] = w(1); this.k[2] = w(2); this.k[3] = w(3);
+      const a = 1 - Math.exp(-dt * 30); A.x = -1.95 * twin; B.x = 1.95 * twin; B.on = twin > 0; A.on = st >= 0 && st <= 3;
       A.th += ((inA.th || 0) - A.th) * a; B.th += ((inB.th || 0) - B.th) * a; A.u = inA.u || 0; B.u = inB.u || 0; A.load = inA.load ? 1 : 0; B.load = inB.load ? 1 : 0; A.mix = inA.ai ? 1 : 0; B.mix = inB.ai ? 1 : 0;
-      $('#shade').style.opacity = st >= 7 || st === 4 ? '.9' : '0';
+      $('#shade').style.opacity = st >= 5 ? '.9' : '0';
     } };
 }
 try { stage = makeStage(); } catch (e) { stage = null; }
@@ -1225,10 +1222,10 @@ function go(i, instant){ measure(); if (instant) stage.snap = true;
 $('#brand').addEventListener('click', e => go(0, e.detail === 0));
 function setActive(st){
   active = st; secs.forEach((s, i) => s.classList.toggle('on', i === st)); navSeg.set(st, RM); app.classList.toggle('nostage', ST[st].shot[8] > .5);
-  app.dataset.th = st === 5 || st === 6 ? 'ai' : ''; app.dataset.amb = ['', '', '', '', 'nn', '', '', 'hw', 'duo', 'duo'][st];
+  app.dataset.th = st === 3 || st === 4 ? 'ai' : ''; app.dataset.amb = ['', '', '', '', '', 'duo', 'duo'][st];
   docks.forEach((d, i) => { if (!d) return; d.classList.toggle('on', i === st); d.inert = i !== st; });
   { const f = document.activeElement; if (f && f.closest && f.closest('.docks, #quiz')) f.blur(); }
-  setTune(false); if (keysPop && keysPop.classList.contains('on')) keysPaint(); $('#noteSay').textContent = ST[st].say; $('#noteDo').textContent = ST[st].act; clockPaint();
+  setTune(false); if (keysPop && keysPop.classList.contains('on')) keysPaint(); $('#noteSay').textContent = ST[st].say; $('#noteDo').textContent = (ST[st].sec ? '⏱ ' + Math.floor(ST[st].sec / 60) + ':' + String(ST[st].sec % 60).padStart(2, '0') + ' · ' : '') + ST[st].act; clockPaint();
 }
 const clock = { t: 0, on: false };
 function clockPaint(){
@@ -1240,7 +1237,6 @@ function clockPaint(){
 }
 $('#clock').addEventListener('click', () => { clock.on = !clock.on; clockPaint(); });
 $('#clockR').addEventListener('click', () => { clock.t = 0; clock.on = false; clockPaint(); });
-$('#startB').addEventListener('click', e => { clock.t = 0; clock.on = true; clockPaint(); go(1, e.detail === 0); });
 const notes = $('#notes');
 function toggleNotes(e){ const on = !notes.classList.contains('on'); if (on) popFrom(notes, $('#notesB')); popSet(notes, on, e); $('#notesB').setAttribute('aria-pressed', on); }
 $('#notesB').addEventListener('click', toggleNotes);
@@ -1253,15 +1249,12 @@ $('#fsB').addEventListener('click', fullscreen);
    Digits pick an option of the station's main switch, letters press its buttons. ? opens the list. Keys are read by
    physical position (e.code), so they work with the Hebrew layout too. */
 const KEYMAP = [
-  { Enter: ['#startB', 'התחילו'] },
   { Enter: ['#chGo', 'אני מחזיק/ה'], '← →': [null, 'הטיית הרחפן (מחזיקים את המקש)'], 'רווח': [null, 'אני מחזיק/ה'] },
   { seg: '#lpSeg', KeyG: ['#lpGust', 'משב רוח'] },
   { seg: '#presets', KeyG: ['#gustB', 'משב רוח'], KeyT: ['#tuneB', 'כוונון ידני (בפנים: ↑↓ שורה, ← → ערך, Esc סוגר)'], KeyY: ['#spB', 'יעד 15°'], KeyL: ['#loadB', 'מטען בצד'], KeyX: ['#noiseB', 'רעש בחיישן'],
     'Q / A': [null, 'Kp למעלה / למטה'], 'W / S': [null, 'Ki למעלה / למטה'], 'E / D': [null, 'Kd למעלה / למטה'] },
-  { seg: '#nnSeg' },
-  { seg: '#gvSeg', Enter: ['#gsGo', 'אספו דוגמאות ואמנו'], KeyL: ['#adLoad', 'מטען בצד'], KeyB: ['#adBatt', 'סוללה חלשה'], KeyZ: ['#adFast', 'למידה מהירה פי 8'], KeyR: ['#adReset', 'אפסו'] },
+  { seg: '#gvSeg', Enter: ['#gsGo', 'אספו דוגמאות ואמנו'], KeyL: ['#adLoad', 'מטען בצד'], KeyB: ['#adBatt', 'סוללה חלשה'], KeyR: ['#adReset', 'אפסו'] },
   { Enter: ['#swGo', 'התחילו / עצרו אימון'], KeyG: ['#swGust', 'משב רוח'], KeyW: ['#swWind', 'רוח צד קבועה'], KeyR: ['#swReset', 'אפסו'] },
-  { seg: '#hwSeg' },
   { seg: '#tvSeg', 'A / B / C': [null, 'תשובה בהצבעה'], Enter: ['#qzNext', 'התרחיש הבא'] },
   {},
 ];
@@ -1289,7 +1282,7 @@ const tiltKey = (type, key) => $('#pad').dispatchEvent(new KeyboardEvent(type, {
    The bar's DOM order runs right to left on screen, so ← is "next" and → is "previous". */
 function barItems(){
   const d = docks[active], list = d ? $$('button', d).filter(usable) : [];
-  if (active === 8 && !$('#tv2').hidden) list.push(...$$('#qzO button, #qzNext').filter(usable));
+  if (active === 5 && !$('#tv2').hidden) list.push(...$$('#qzO button, #qzNext').filter(usable));
   return list;
 }
 const focusEl = el => { if (el){ el.focus({ preventScroll: true }); } return !!el; };
@@ -1314,10 +1307,10 @@ const onKey = e => {
   const m = KEYMAP[active] || {};
   if (t && t.closest && t.closest('[role="slider"]') && (k === 'ArrowLeft' || k === 'ArrowRight')) return; // the tilt handle reads these itself
   // an open tuning menu takes the arrows, space and Esc until it closes
-  if (active === 3 && tune.classList.contains('on') && (k.startsWith('Arrow') || k === ' ' || k === 'Enter' || k === 'Escape' || c === 'KeyT')){ if (tuneKey(e)) e.preventDefault(); return; }
+  if (active === 2 && tune.classList.contains('on') && (k.startsWith('Arrow') || k === ' ' || k === 'Enter' || k === 'Escape' || c === 'KeyT')){ if (tuneKey(e)) e.preventDefault(); return; }
   // station 1: left/right hold the drone, as if dragging the handle; space is "I'm holding"
-  if (active === 1 && (k === 'ArrowLeft' || k === 'ArrowRight')){ e.preventDefault(); if (!e.repeat) tiltKey('keydown', k); return; }
-  if (active === 1 && k === ' '){ e.preventDefault(); press($('#chGo')); return; }
+  if (active === 0 && (k === 'ArrowLeft' || k === 'ArrowRight')){ e.preventDefault(); if (!e.repeat) tiltKey('keydown', k); return; }
+  if (active === 0 && k === ' '){ e.preventDefault(); press($('#chGo')); return; }
   // left/right: move between the controls of this station; space: choose the one in focus
   if (k === 'ArrowLeft' || k === 'ArrowRight'){
     e.preventDefault(); const items = barItems(); if (!items.length) return; const i = items.indexOf(document.activeElement);
@@ -1340,9 +1333,9 @@ const onKey = e => {
   const dig = /^(?:Digit|Numpad)([0-9])$/.exec(c);
   if (dig && e.shiftKey){ e.preventDefault(); go(Math.min(NST - 1, +dig[1]), true); return; } // Shift + digit jumps to a station
   if (dig){ const bs = m.seg ? $$(':scope > button', $(m.seg)) : [], b = bs[+dig[1] - 1]; if (b){ e.preventDefault(); press(b); } return; }
-  if (active === 8 && !$('#tv2').hidden && /^Key[ABC]$/.test(c)){ e.preventDefault(); press($$('#qzO button')[c.charCodeAt(3) - 65]); return; }
-  if (active === 3 && GAINKEYS[c]){ e.preventDefault(); const [g, d] = GAINKEYS[c], el = sliders[g][0]; if (d > 0) el.stepUp(5); else el.stepDown(5); el.dispatchEvent(new Event('input', { bubbles: true })); if (!tune.classList.contains('on')) setTune(true); return; }
-  if (c === 'KeyT' && active === 3){ e.preventDefault(); press(tuneB); if (tune.classList.contains('on')) focusEl($('#kp')); return; }
+  if (active === 5 && !$('#tv2').hidden && /^Key[ABC]$/.test(c)){ e.preventDefault(); press($$('#qzO button')[c.charCodeAt(3) - 65]); return; }
+  if (active === 2 && GAINKEYS[c]){ e.preventDefault(); const [g, d] = GAINKEYS[c], el = sliders[g][0]; if (d > 0) el.stepUp(5); else el.stepDown(5); el.dispatchEvent(new Event('input', { bubbles: true })); if (!tune.classList.contains('on')) setTune(true); return; }
+  if (c === 'KeyT' && active === 2){ e.preventDefault(); press(tuneB); if (tune.classList.contains('on')) focusEl($('#kp')); return; }
   if (m[c] && m[c][0] && (c !== 'Enter' || !(t && t.closest && t.closest('button')))){ if (press($(m[c][0]))) e.preventDefault(); return; }
   if (c === 'KeyN') toggleNotes();
   else if (c === 'KeyP') togglePause();
@@ -1352,10 +1345,10 @@ const onKey = e => {
   else if (k === 'Escape'){ setTune(false); toggleKeys(false); }
 };
 addEventListener('keydown', e => { viaKey = true; try { onKey(e); } finally { viaKey = false; } });
-addEventListener('keyup', e => { if (active === 1 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) tiltKey('keyup', e.key); });
+addEventListener('keyup', e => { if (active === 0 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) tiltKey('keyup', e.key); });
 
 /* ================= loop ================= */
-function resizeAll(){ REM = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16; measure(); adChart.resize(); labPlot.resize(); sw.resize(); gs.resize(); hw.resize(); nn.resize(); fx.resize(); stage.resize(); segs.forEach(s => s.place(true)); }
+function resizeAll(){ REM = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16; measure(); adChart.resize(); labPlot.resize(); sw.resize(); gs.resize(); nn.resize(); fx.resize(); stage.resize(); segs.forEach(s => s.place(true)); }
 let lastW = innerWidth;
 addEventListener('resize', () => { if (TOUCH && innerWidth === lastW){ measure(); return; } lastW = innerWidth; resizeAll(); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(resizeAll);
@@ -1366,14 +1359,14 @@ function frame(now){
   const f = scrollF(), st = clamp(Math.round(f), 0, NST - 1);
   if (st !== active) setActive(st);
   if (clock.on){ clock.t += dt; secAcc += dt; if (secAcc > .25){ secAcc = 0; clockPaint(); } }
-  if (!paused){ if (st === 1) advance(ch, dt); else if (st === 2) lp.tick(dt); else if (st === 3) advance(lab, dt); else if (st === 5){ advance(ad, dt); gs.tick(dt); } else if (st === 6) sw.tick(dt); }
-  if (st === 1) ch.paint(); else if (st === 2) lp.paint(); else if (st === 3) lab.paint(); else if (st === 4) nn.paint(dt); else if (st === 5) ad.paint(); else if (st === 6) sw.paint(dt); else if (st === 7) hw.paint(dt);
+  if (!paused){ if (st === 0) advance(ch, dt); else if (st === 1) lp.tick(dt); else if (st === 2) advance(lab, dt); else if (st === 3){ advance(ad, dt); gs.tick(dt); } else if (st === 4) sw.tick(dt); }
+  if (st === 0) ch.paint(); else if (st === 1) lp.paint(); else if (st === 2) lab.paint(); else if (st === 3){ ad.paint(); if (gvSeg.i === 0) nn.paint(dt); } else if (st === 4) sw.paint(dt);
   let a = {}, b = {};
-  if (st === 1) a = { th: ch.s.th, u: ch.u };
-  else if (st === 2){ a = { th: lp.s.th, u: lp.real || (lp.phase === 2 && lp.tp > LP_D[2] * .3) ? lp.uNow : 0 }; stage.hl = lp.real ? 3 : lp.phase; }
-  else if (st === 3) a = { th: lab.s.th, u: lab.out.u, load: lab.par.d > 0 };
-  else if (st === 5){ a = { th: ad.sa.th, u: ad.ua, load: ad.par.d > 0, weak: ad.par.eff < 1 }; b = { th: ad.sb.th, u: ad.ub, load: ad.par.d > 0, weak: ad.par.eff < 1, ai: true }; }
-  else if (st === 6) a = { th: 0, ai: true };
+  if (st === 0) a = { th: ch.s.th, u: ch.u };
+  else if (st === 1){ a = { th: lp.s.th, u: lp.real || (lp.phase === 2 && lp.tp > LP_D[2] * .3) ? lp.uNow : 0 }; stage.hl = lp.real ? 3 : lp.phase; }
+  else if (st === 2) a = { th: lab.s.th, u: lab.out.u, load: lab.par.d > 0 };
+  else if (st === 3){ a = { th: ad.sa.th, u: ad.ua, load: ad.par.d > 0, weak: ad.par.eff < 1 }; b = { th: ad.sb.th, u: ad.ub, load: ad.par.d > 0, weak: ad.par.eff < 1, ai: true }; }
+  else if (st === 4) a = { th: 0, ai: true };
   stage.update(dt, f, st, a, b, paused, sw);
   fx.draw(f, st, dt);
   requestAnimationFrame(frame);
@@ -1383,10 +1376,11 @@ if (!TOUCH){ const c = document.createElement('canvas'), g = c.getContext('2d');
   for (let i = 0; i < d.length; i += 4){ const v = r() < .5 ? 0 : 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = r() * (v ? 6 : 11); }
   g.putImageData(im, 0, 0); const el = document.createElement('div'); el.className = 'grain'; el.setAttribute('aria-hidden', 'true'); el.style.backgroundImage = `url(${c.toDataURL()})`; app.appendChild(el); }
 // every station headline is cut into words, so each word can rise out of its own mask (the opening headline is already cut in the markup)
-$$('.st h2').forEach(h => { const ws = h.textContent.trim().split(/\s+/); h.textContent = ''; h.classList.add('split');
-  ws.forEach((w, i) => { const o = document.createElement('span'), n = document.createElement('span'); o.className = 'w'; n.className = 'wi'; n.style.setProperty('--i', i); n.textContent = w; o.appendChild(n); if (i) h.appendChild(document.createTextNode(' ')); h.appendChild(o); }); });
+function splitH(h, txt){ const ws = (txt == null ? h.textContent : txt).trim().split(/\s+/); h.textContent = ''; h.classList.add('split');
+  ws.forEach((w, i) => { const o = document.createElement('span'), n = document.createElement('span'); o.className = 'w'; n.className = 'wi'; n.style.setProperty('--i', i); n.textContent = w; o.appendChild(n); if (i) h.appendChild(document.createTextNode(' ')); h.appendChild(o); }); }
+$$('.st h2').forEach(h => splitH(h));
 // initial state
-presetSeg.set(0, true); applyPreset('p'); nn.set(0); sw.init(); showQ(); gs.ui(); hw.build(); lp.gust(); lp.meas = lp.s.th; lp.text(); resizeAll();
+presetSeg.set(0, true); applyPreset('p'); nn.set(0); gvView(0); sw.init(); showQ(); gs.ui(); lp.gust(); lp.meas = lp.s.th; lp.text(); resizeAll();
 for (let i = 0; i < 480; i++){ lab.step(); ch.step(); ad.step(); } // two seconds of history so the charts are not empty at rest
 ch.paint(); lp.paint(); lab.paint(); ad.paint(); sw.paint(0);
 stage.live = true; app.classList.add('anim');
